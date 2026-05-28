@@ -1,77 +1,194 @@
-import ipywidgets as widgets
-from IPython.display import display
-import math
+package com.mycompany.sistemanotas;
+import javax.swing.*;
+import java.awt.event.*;
+import java.lang.Math;
 
-class SistemaNotas:
+public class SistemaNotas extends JFrame implements ActionListener {
 
-    def __init__(self):
+    JLabel titulo;
+    JLabel resultado;
 
-        self.titulo = widgets.HTML(
-            value="<h2>Sistema de Notas</h2>"
-        )
+    JLabel lbl1, lbl2, lbl3, lbl4, lbl5;
 
-        self.nota1 = widgets.FloatText(description="Nota 1:")
-        self.nota2 = widgets.FloatText(description="Nota 2:")
-        self.nota3 = widgets.FloatText(description="Nota 3:")
-        self.nota4 = widgets.FloatText(description="Nota 4:")
-        self.nota5 = widgets.FloatText(description="Nota 5:")
+    JTextField txt1, txt2, txt3, txt4, txt5;
 
-        self.boton = widgets.Button(
-            description="Calcular",
-            button_style="success"
-        )
+    JButton btnCalcular;
 
-        self.resultado = widgets.Output()
+    public SistemaNotas() {
 
-        self.boton.on_click(self.calcular)
+        setTitle("Sistema de Notas");
+        setSize(400, 450);
 
-        self.interfaz = widgets.VBox([
-            self.titulo,
-            self.nota1,
-            self.nota2,
-            self.nota3,
-            self.nota4,
-            self.nota5,
-            self.boton,
-            self.resultado
-        ])
- 
-    def calcular(self, b):
+        setLayout(null);
 
-        self.resultado.clear_output()
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        notas = [
-            self.nota1.value,
-            self.nota2.value,
-            self.nota3.value,
-            self.nota4.value,
-            self.nota5.value
-        ]
+        setResizable(false);
 
-        promedio = sum(notas) / len(notas)
+        titulo = new JLabel("Ingreso de Notas");
+        titulo.setBounds(120, 20, 200, 30);
+        add(titulo);
 
-        mayor = max(notas)
-        menor = min(notas)
+        lbl1 = new JLabel("Nota 1:");
+        lbl1.setBounds(80, 80, 80, 25);
+        add(lbl1);
 
-        suma = 0
+        lbl2 = new JLabel("Nota 2:");
+        lbl2.setBounds(80, 120, 80, 25);
+        add(lbl2);
 
-        for nota in notas:
-            suma += (nota - promedio) ** 2
+        lbl3 = new JLabel("Nota 3:");
+        lbl3.setBounds(80, 160, 80, 25);
+        add(lbl3);
 
-        desviacion = math.sqrt(suma / len(notas))
+        lbl4 = new JLabel("Nota 4:");
+        lbl4.setBounds(80, 200, 80, 25);
+        add(lbl4);
 
-        with self.resultado:
+        lbl5 = new JLabel("Nota 5:");
+        lbl5.setBounds(80, 240, 80, 25);
+        add(lbl5);
 
-            print("RESULTADOS")
-            print("------------------")
-            print("Promedio:", round(promedio, 2))
-            print("Desviación estándar:", round(desviacion, 2))
-            print("Nota mayor:", mayor)
-            print("Nota menor:", menor)
+        txt1 = new JTextField();
+        txt1.setBounds(160, 80, 120, 25);
+        add(txt1);
 
-    def mostrar(self):
-        display(self.interfaz)
+        txt2 = new JTextField();
+        txt2.setBounds(160, 120, 120, 25);
+        add(txt2);
 
-app = SistemaNotas()
+        txt3 = new JTextField();
+        txt3.setBounds(160, 160, 120, 25);
+        add(txt3);
 
-app.mostrar()
+        txt4 = new JTextField();
+        txt4.setBounds(160, 200, 120, 25);
+        add(txt4);
+
+        txt5 = new JTextField();
+        txt5.setBounds(160, 240, 120, 25);
+        add(txt5);
+
+        btnCalcular = new JButton("Calcular");
+        btnCalcular.setBounds(130, 300, 120, 35);
+
+        btnCalcular.addActionListener(this);
+
+        add(btnCalcular);
+
+        resultado = new JLabel("");
+        resultado.setBounds(40, 340, 320, 60);
+
+        add(resultado);
+
+        setLocationRelativeTo(null);
+
+        setVisible(true);
+    }
+
+    public double promedio(double notas[]) {
+
+        double suma = 0;
+
+        for (double n : notas) {
+
+            suma += n;
+        }
+
+        return suma / notas.length;
+    }
+
+    public double desviacion(double notas[], double promedio) {
+
+        double suma = 0;
+
+        for (double n : notas) {
+
+            suma += Math.pow(n - promedio, 2);
+        }
+
+        return Math.sqrt(suma / notas.length);
+    }
+
+    public double mayor(double notas[]) {
+
+        double mayor = notas[0];
+
+        for (double n : notas) {
+
+            if (n > mayor) {
+
+                mayor = n;
+            }
+        }
+
+        return mayor;
+    }
+
+    public double menor(double notas[]) {
+
+        double menor = notas[0];
+
+        for (double n : notas) {
+
+            if (n < menor) {
+
+                menor = n;
+            }
+        }
+
+        return menor;
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        try {
+
+            double notas[] = {
+
+                Double.parseDouble(txt1.getText()),
+                Double.parseDouble(txt2.getText()),
+                Double.parseDouble(txt3.getText()),
+                Double.parseDouble(txt4.getText()),
+                Double.parseDouble(txt5.getText())
+            };
+
+            double prom = promedio(notas);
+
+            double desv = desviacion(notas, prom);
+
+            double may = mayor(notas);
+
+            double men = menor(notas);
+
+            resultado.setText(
+                "<html>" +
+                "Promedio: " + String.format("%.2f", prom) +
+                "<br>Desviación: " + String.format("%.2f", desv) +
+                "<br>Mayor: " + may +
+                "<br>Menor: " + men +
+                "</html>"
+            );
+
+        } catch (Exception ex) {
+
+            JOptionPane.showMessageDialog(
+                null,
+                "Ingrese solo números válidos"
+            );
+        }
+    }
+
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(new Runnable() {
+
+            @Override
+            public void run() {
+
+                new SistemaNotas();
+            }
+        });
+    }
+}
