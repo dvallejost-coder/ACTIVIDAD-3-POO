@@ -1,0 +1,188 @@
+package com.mycompany.figurasgui;
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class FigurasGUI extends JFrame implements ActionListener {
+
+    JLabel lblFigura, lblDato1, lblDato2, lblDato3;
+
+    JComboBox<String> comboFiguras;
+
+    JTextField txtDato1, txtDato2, txtDato3;
+
+    JButton btnCalcular;
+
+    JTextArea areaResultado;
+
+    public FigurasGUI() {
+
+        setTitle("Figuras Geométricas");
+        setSize(500, 500);
+        setLayout(null);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        lblFigura = new JLabel("Figura:");
+        lblFigura.setBounds(30, 20, 100, 30);
+        add(lblFigura);
+
+        comboFiguras = new JComboBox<>();
+        comboFiguras.addItem("Cilindro");
+        comboFiguras.addItem("Esfera");
+        comboFiguras.addItem("Piramide");
+
+        comboFiguras.setBounds(120, 20, 150, 30);
+        comboFiguras.addActionListener(this);
+        add(comboFiguras);
+
+        // DATO 1
+        lblDato1 = new JLabel("Radio:");
+        lblDato1.setBounds(30, 80, 100, 30);
+        add(lblDato1);
+
+        txtDato1 = new JTextField();
+        txtDato1.setBounds(120, 80, 100, 30);
+        add(txtDato1);
+
+        lblDato2 = new JLabel("Altura:");
+        lblDato2.setBounds(30, 130, 100, 30);
+        add(lblDato2);
+
+        txtDato2 = new JTextField();
+        txtDato2.setBounds(120, 130, 100, 30);
+        add(txtDato2);
+
+        lblDato3 = new JLabel("Apotema:");
+        lblDato3.setBounds(30, 180, 100, 30);
+        add(lblDato3);
+
+        txtDato3 = new JTextField();
+        txtDato3.setBounds(120, 180, 100, 30);
+        add(txtDato3);
+
+        btnCalcular = new JButton("Calcular");
+        btnCalcular.setBounds(120, 240, 120, 40);
+        btnCalcular.addActionListener(this);
+        add(btnCalcular);
+
+        areaResultado = new JTextArea();
+        areaResultado.setBounds(30, 320, 400, 100);
+        add(areaResultado);
+
+        actualizarCampos();
+
+        setVisible(true);
+    }
+
+    public void actualizarCampos() {
+
+        String figura = comboFiguras.getSelectedItem().toString();
+
+        if (figura.equals("Esfera")) {
+
+            lblDato1.setText("Radio:");
+
+            lblDato2.setVisible(false);
+            txtDato2.setVisible(false);
+
+            lblDato3.setVisible(false);
+            txtDato3.setVisible(false);
+
+        } else if (figura.equals("Cilindro")) {
+
+            lblDato1.setText("Radio:");
+            lblDato2.setText("Altura:");
+
+            lblDato2.setVisible(true);
+            txtDato2.setVisible(true);
+
+            lblDato3.setVisible(false);
+            txtDato3.setVisible(false);
+
+        } else {
+
+            lblDato1.setText("Base:");
+            lblDato2.setText("Altura:");
+            lblDato3.setText("Apotema:");
+
+            lblDato2.setVisible(true);
+            txtDato2.setVisible(true);
+
+            lblDato3.setVisible(true);
+            txtDato3.setVisible(true);
+        }
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+
+        if (e.getSource() == comboFiguras) {
+            actualizarCampos();
+        }
+
+        if (e.getSource() == btnCalcular) {
+
+            try {
+
+                String figura = comboFiguras.getSelectedItem().toString();
+
+                double area = 0;
+                double volumen = 0;
+
+                if (figura.equals("Esfera")) {
+
+                    double radio = Double.parseDouble(txtDato1.getText());
+
+                    area = 4 * Math.PI * radio * radio;
+
+                    volumen = (4.0 / 3.0)
+                            * Math.PI
+                            * Math.pow(radio, 3);
+                }
+
+                else if (figura.equals("Cilindro")) {
+
+                    double radio = Double.parseDouble(txtDato1.getText());
+
+                    double altura = Double.parseDouble(txtDato2.getText());
+
+                    area = 2 * Math.PI * radio * (radio + altura);
+
+                    volumen = Math.PI * radio * radio * altura;
+                }
+
+                else {
+
+                    double base = Double.parseDouble(txtDato1.getText());
+
+                    double altura = Double.parseDouble(txtDato2.getText());
+
+                    double apotema = Double.parseDouble(txtDato3.getText());
+
+                    double areaBase = base * base;
+
+                    double areaLateral = 2 * base * apotema;
+
+                    area = areaBase + areaLateral;
+
+                    volumen = (base * base * altura) / 3;
+                }
+
+                areaResultado.setText(
+                        "Área = " + area
+                        + "\nVolumen = " + volumen);
+
+            } catch (Exception ex) {
+
+                JOptionPane.showMessageDialog(null,
+                        "Ingrese números válidos");
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        new FigurasGUI();
+    }
+}
