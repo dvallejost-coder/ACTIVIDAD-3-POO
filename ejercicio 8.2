@@ -1,0 +1,77 @@
+import ipywidgets as widgets
+from IPython.display import display
+import math
+
+class SistemaNotas:
+
+    def __init__(self):
+
+        self.titulo = widgets.HTML(
+            value="<h2>Sistema de Notas</h2>"
+        )
+
+        self.nota1 = widgets.FloatText(description="Nota 1:")
+        self.nota2 = widgets.FloatText(description="Nota 2:")
+        self.nota3 = widgets.FloatText(description="Nota 3:")
+        self.nota4 = widgets.FloatText(description="Nota 4:")
+        self.nota5 = widgets.FloatText(description="Nota 5:")
+
+        self.boton = widgets.Button(
+            description="Calcular",
+            button_style="success"
+        )
+
+        self.resultado = widgets.Output()
+
+        self.boton.on_click(self.calcular)
+
+        self.interfaz = widgets.VBox([
+            self.titulo,
+            self.nota1,
+            self.nota2,
+            self.nota3,
+            self.nota4,
+            self.nota5,
+            self.boton,
+            self.resultado
+        ])
+ 
+    def calcular(self, b):
+
+        self.resultado.clear_output()
+
+        notas = [
+            self.nota1.value,
+            self.nota2.value,
+            self.nota3.value,
+            self.nota4.value,
+            self.nota5.value
+        ]
+
+        promedio = sum(notas) / len(notas)
+
+        mayor = max(notas)
+        menor = min(notas)
+
+        suma = 0
+
+        for nota in notas:
+            suma += (nota - promedio) ** 2
+
+        desviacion = math.sqrt(suma / len(notas))
+
+        with self.resultado:
+
+            print("RESULTADOS")
+            print("------------------")
+            print("Promedio:", round(promedio, 2))
+            print("Desviación estándar:", round(desviacion, 2))
+            print("Nota mayor:", mayor)
+            print("Nota menor:", menor)
+
+    def mostrar(self):
+        display(self.interfaz)
+
+app = SistemaNotas()
+
+app.mostrar()
